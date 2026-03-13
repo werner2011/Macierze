@@ -131,6 +131,17 @@ void traverse(vector<vector<int>>& mat) {
 		}
 	}
 }
+vector<vector<int>> Pomnoz_przez_Skalar(vector<vector<int>>& matrix, int k) {
+	int wiersze = matrix.size(); 
+	int kolumny = matrix[0].size(); 
+	vector<vector<int>>matrix_2(wiersze, vector<int>(kolumny)); 
+	for (int i = 0; i < wiersze; i++) {
+		for (int j = 0; j < kolumny; j++) {
+			matrix_2[i][j] = matrix[i][j] * k; 
+		}
+	}
+	return matrix_2; 
+}
 //Transponowanie macierzy 
 vector<vector<int>> transpose(vector<vector<int>>& matrix) {
 	int wiersze = matrix.size(); 
@@ -196,6 +207,14 @@ int main(void) {
 	wyswietl_macierz(matrix_D, "D"); 
 	transpose(matrix_D); 
 	wyswietl_macierz(matrix_D, "Transponowana macierz D"); 
+	cout << endl; 
+
+	int rows = 5; 
+	int columns = 5; 
+	auto matrix_E = Losowa_macierz(rows, columns); 
+	wyswietl_macierz(matrix_E, "E"); 
+	auto matrix_F= Pomnoz_przez_Skalar(matrix_E, 7); 
+	wyswietl_macierz(matrix_F, "Macierz E pomnozona przez skalar"); 
 	cout << endl; 
 	return 0; 
 }

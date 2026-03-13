@@ -216,5 +216,10 @@ int main(void) {
 	auto matrix_F= Pomnoz_przez_Skalar(matrix_E, 7); 
 	wyswietl_macierz(matrix_F, "Macierz E pomnozona przez skalar"); 
 	cout << endl; 
+	int i = 12; 
+	int j = 12; 
+	auto matrix_G = Losowa_macierz(i, j); 
+	wyswietl_macierz(matrix_G, "G"); 
+
 	return 0; 
 }
